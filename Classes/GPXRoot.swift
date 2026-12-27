@@ -107,7 +107,13 @@ public final class GPXRoot: GPXElement, Codable {
     ///     - extensions: Items for extensions to GPX schema (if any).
     ///     Leave it as is, if used without modification to GPX schema
     public init(version: String = "1.1", creator: String? = nil, metadata: GPXMetadata? = nil, waypoints: [GPXWaypoint] = [], routes: [GPXRoute] = [], tracks: [GPXTrack] = [], extensions: GPXExtensions? = nil) {
-        
+        self.version = version
+        self.creator = creator
+        self.metadata = metadata
+        self.waypoints = waypoints
+        self.routes = routes
+        self.tracks = tracks
+        self.extensions = extensions
     }
     
     /// Inits native element from raw parser value

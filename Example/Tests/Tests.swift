@@ -338,3 +338,33 @@ class CoreGPX_Tests: XCTestCase {
     }
     
 }
+
+final class GPXRootInitializerTests: XCTestCase {
+    func testInitializerRetainsAllArguments() {
+        let metadata = GPXMetadata()
+        let waypoint = GPXWaypoint(latitude: 0, longitude: 0)
+        let route = GPXRoute()
+        let track = GPXTrack()
+        let extensions = GPXExtensions()
+        let root = GPXRoot(version: "1.0", creator: "Example", metadata: metadata,
+                           waypoints: [waypoint], routes: [route], tracks: [track],
+                           extensions: extensions)
+
+        XCTAssertEqual(root.version, "1.0")
+        XCTAssertEqual(root.creator, "Example")
+        XCTAssertTrue(root.metadata === metadata)
+        XCTAssertTrue(root.waypoints.first === waypoint)
+        XCTAssertTrue(root.routes.first === route)
+        XCTAssertTrue(root.tracks.first === track)
+        XCTAssertTrue(root.extensions === extensions)
+    }
+
+    func testTracksSurviveGPXRoundTrip() {
+        let root = GPXRoot(creator: "Example", tracks: [GPXTrack(name: "First"), GPXTrack(name: "Second")])
+        let parsed = GPXParser(withRawString: root.gpx())?.parsedData()
+
+        XCTAssertEqual(parsed?.version, "1.1")
+        XCTAssertEqual(parsed?.creator, "Example")
+        XCTAssertEqual(parsed?.tracks.map { $0.name }, ["First", "Second"])
+    }
+}
